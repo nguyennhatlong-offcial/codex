@@ -173,9 +173,9 @@ const server = http.createServer(async (req,res) => {
   res.setHeader("Content-Security-Policy", "default-src 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'");
   try {
     const uri = req.url.split("?")[0];
-    if (uri === "/health" && req.method === "GET") {
+    if (uri === "/health" && ["GET", "HEAD"].includes(req.method)) {
       res.writeHead(200,{"Content-Type":"application/json"});
-      res.end(JSON.stringify({ok:true}));
+      res.end(req.method === "HEAD" ? undefined : JSON.stringify({ok:true}));
       return;
     }
     if (["/api", "/events"].includes(uri)) {
