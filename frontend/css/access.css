@@ -1,0 +1,182 @@
+/* Đăng nhập */
+@media (max-width:960px) {
+  #sidebar nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .role-admin #sidebar nav, .role-staff #sidebar nav {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.signed-out #workspace, .signed-out #sidebar, body:not(.signed-out) #entry {display:none}
+#entry {
+  min-height:100dvh; display:grid; place-items:center; padding:36px 20px;
+  background:radial-gradient(ellipse at 10% 100%,#96e0c330,transparent 56%),var(--canvas);
+}
+.admin {--role-bg:#d9f8c9; --role-text:#246539}
+.staff {--role-bg:#dcedff; --role-text:#2562af}
+.viewer {--role-bg:#eee6ff; --role-text:#7041b9}
+.role-glyph {
+  display:grid; place-items:center; width:42px; height:42px; border-radius:12px;
+  flex-shrink:0; background:var(--role-bg); color:var(--role-text);
+}
+.auth-note, .guest-notice {display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:12px; font-size:13px; line-height:1.6}
+.auth-note {background:var(--soft); color:var(--body)}
+.auth-note .icon {color:var(--teal-ink)}
+.guest-notice {background:var(--wash); color:var(--teal-ink); margin-bottom:var(--gap)}
+.sign-in small {line-height:1.5}
+.input-list label {display:block; font-size:14px; font-weight:500; color:var(--ink); margin:16px 0 7px}
+.input-list label:first-child {margin-top:0}
+.input-list input, .input-list select {
+  display:block; width:100%; border:1px solid var(--edge); border-radius:10px; background:var(--paper);
+  padding:0 14px; height:45px; font-size:14px; color:var(--ink);
+}
+.input-list input:focus, .input-list select:focus {outline:none; border-color:var(--teal); box-shadow:0 0 0 3px var(--wash)}
+.input-list input::placeholder {color:var(--muted); opacity:.84}
+.secret {position:relative}
+.secret input {padding-right:48px}
+.secret .icon-btn {position:absolute; top:50%; transform:translateY(-50%); right:6px}
+.secret [aria-pressed=true] {color:var(--teal-ink); background:var(--wash)}
+.form-error:not(:empty) {margin:15px 0 0; color:var(--red); font-size:13px}
+/* Menu tài khoản */
+.identity, .role-label {display:inline-flex; align-items:center; gap:7px; font-size:13px; white-space:nowrap; font-weight:600}
+.identity {border-radius:10px; padding:0 11px; height:42px; color:var(--teal-ink); background:var(--wash)}
+.role-staff .identity {color:#205ca3; background:#deecff}
+.identity:hover {box-shadow:inset 0 0 0 1px currentColor}
+.role-staff #sidebar {background:linear-gradient(150deg,#183855,#122f49)}
+.role-viewer #sidebar {background:linear-gradient(150deg,#3c335b,#272441)}
+.role-staff nav a[aria-current] {background:#c7e4ff; color:#163d63}
+.role-viewer nav a[aria-current] {background:#e3d6ff; color:#382160}
+.role-viewer .nav-label, .role-staff .nav-label {color:#bbc3d9}
+.role-viewer .scenery {filter:hue-rotate(100deg)}
+.role-staff .scenery {filter:hue-rotate(45deg)}
+.dialog-foot .loss {margin-right:auto; color:var(--red)}
+.input-list small {margin-top:8px}
+/* Quản lý tài khoản */
+.role-cards {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); margin-bottom:var(--gap)}
+.role-card {padding:var(--inset)}
+.role-card div {display:flex; align-items:center; gap:12px}
+.role-card strong {margin-left:auto; font-size:24px; color:var(--ink)}
+.role-card p {font-size:13px; color:var(--muted); margin-top:14px}
+.accounts .panel-head, .totals .panel-head {padding:22px var(--inset)}
+.accounts li {
+  display:grid; grid-template-columns:minmax(0,1fr) 25% 125px; align-items:center; gap:14px;
+  padding:18px var(--inset); border-top:1px solid var(--line);
+}
+.accounts .btn, .locked {justify-self:end; font-size:13px; min-height:36px}
+.accounts small, #score-list small {display:block; font-size:12px; font-weight:400; color:var(--muted); margin-top:3px}
+.accounts .avatar, #score-list .avatar {width:39px; height:39px; font-size:13px}
+.role-label {background:var(--role-bg); color:var(--role-text); justify-self:start; padding:6px 11px; border-radius:30px}
+.locked {display:flex; align-items:center; gap:8px; color:var(--muted); padding-right:12px}
+/* Chấm nhanh */
+.score-toolbar {padding:var(--inset); display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between}
+.search {display:flex; align-items:center; gap:9px; border:1px solid var(--edge); border-radius:10px; padding:0 12px; color:var(--muted); min-height:43px; width:min(320px,100%)}
+.search input {border:none; background:none; outline:none; color:var(--ink); width:100%; height:40px}
+.search:focus-within {border-color:var(--teal); box-shadow:0 0 0 3px var(--wash)}
+.team-filter {display:flex; padding:4px; background:var(--soft); gap:3px; border-radius:11px; font-size:13px; font-weight:500}
+.team-filter button {padding:9px 16px; border-radius:8px}
+.team-filter [aria-pressed=true] {background:var(--paper); box-shadow:0 1px 4px #02382a1c; color:var(--teal-ink)}
+#score-list li {display:flex; align-items:center; gap:12px; padding:14px var(--inset); border-top:1px solid var(--line)}
+#score-list .badge {margin:0 16px 0 auto}
+#score-list .btn {font-size:13px; min-height:38px; padding-inline:13px; gap:6px}
+#score-list li:hover {background:var(--soft)}
+/* Kết quả tổng hợp */
+.totals a {padding:15px var(--inset); display:grid; align-items:center; gap:26px; grid-template-columns:auto 1fr 60px 18px; border-top:1px solid var(--line)}
+.totals a:hover {color:var(--teal-ink); background:var(--soft)}
+.totals b {font-weight:600; text-align:right}
+.analytics .totals .panel-head {padding:0; margin-bottom:12px}
+.analytics .totals a {padding:14px 0; flex:1}
+.analytics .totals a:nth-child(2) {border:0}
+@media (max-width:1300px) {
+  .week-picker .range {display:none}
+  #toolbar .btn {padding-inline:12px}
+  #toolbar .tools, .week-tools {gap:7px}
+}
+@media (max-width:1090px) {
+  #toolbar [data-action=backup] span {display:none}
+  .week-tools {gap:4px}
+}
+@media (max-width:960px) {
+  nav {grid-template-columns:1.35fr 1.35fr repeat(4,1fr)}
+  .role-viewer nav {grid-template-columns:1.35fr repeat(4,1fr)}
+  .score-toolbar .search {flex:1; min-width:175px}
+}
+@media (max-width:740px) {
+  .input-list input, .input-list select, .search input {font-size:16px}
+  .role-glyph {width:34px; height:34px; border-radius:10px}
+  .role-glyph .icon {width:18px}
+  .identity {height:39px; font-size:12px; gap:4px; padding:0 9px}
+  .identity>.icon:last-child {display:none}
+  #toolbar .tools {gap:4px}
+  #toolbar .btn:not(.primary) {padding:0; width:35px}
+  #toolbar [data-action=report] {padding:0 9px}
+  #toolbar [data-action=report] span.mobile {display:none !important}
+  #toolbar [data-action=report] .icon {display:block; width:17px}
+  .role-cards {gap:8px}
+  .role-card {padding:12px 9px}
+  .role-card div {display:grid; grid-template-columns:auto auto; gap:9px 3px}
+  .role-card strong {grid-row:1; grid-column:2; font-size:19px}
+  .role-card h2 {font-size:13px; grid-column:1/-1}
+  .role-card p {display:none}
+  .accounts .panel-head {padding-block:16px}
+  .accounts li {grid-template-columns:1fr auto auto; padding:14px 12px; gap:8px}
+  .accounts .person, .accounts .muted {font-size:12px}
+  .accounts .avatar {width:30px; height:30px; font-size:11px}
+  .accounts .btn {width:34px; padding:0}
+  .accounts .btn span, .locked span {display:none}
+  .locked {padding-inline:9px}
+  .role-label {font-size:11px; padding:6px 8px; gap:4px}
+  .role-label .icon {width:14px}
+  .heading .btn {font-size:12px; padding-inline:10px; min-height:37px; gap:5px}
+  .score-toolbar {gap:12px}
+  .score-toolbar .search {width:100%; flex:auto}
+  .team-filter {width:100%}
+  .team-filter button {flex:1; padding-inline:2px}
+  #score-list .person {font-size:13px; gap:8px}
+  #score-list .badge {margin-right:0; font-size:12px}
+  #score-list .btn {padding-inline:9px; gap:3px}
+  #score-list .btn span {display:none}
+  #score-list li {gap:6px; padding-inline:12px}
+  #score-list .avatar {width:32px; height:32px; font-size:11px}
+  .totals .track {display:block}
+  .totals a {gap:16px}
+}
+@media (max-width:529px) {
+  .role-admin .identity>.icon, .role-staff .identity>.icon {display:none}
+  .identity {max-width:77px; white-space:normal; font-size:11px; line-height:1.15; padding-inline:7px}
+  .week-picker .icon:first-child {display:none}
+
+  #toolbar .tools {gap:3px}
+  nav a {font-size:10px}
+}
+@media (max-width:399px) {
+  nav a {font-size:9px}
+  .heading h1 {font-size:20px}
+  #score-list .avatar {display:none}
+  .role-label .icon {display:none}
+  .identity {max-width:59px; font-size:10px}
+  .accounts .avatar {display:none}
+  .role-card h2 {font-size:12px}
+  .heading .meta {font-size:11px}
+}
+@media (max-width:369px) {
+  .role-admin #toolbar .btn:not(.primary) {width:29px}
+  .role-admin #toolbar, .role-admin #toolbar .tools {gap:1px}
+  .role-admin .week-picker {padding:0 5px; gap:3px}
+  .role-admin .identity {font-size:10px; max-width:58px}
+}
+.role-viewer .login-button {background:#6848b3}
+.role-viewer .login-button:hover {background:#56359e}
+.role-viewer .week-picker .icon:first-child, .role-viewer h2 .icon {color:#7456bd}
+[data-theme="dark"] .role-viewer .week-picker .icon:first-child,
+[data-theme="dark"] .role-viewer h2 .icon {color:#c4b2fa}
+@media (max-width:740px) {
+  .role-viewer nav a {font-size:11px}
+  .guest-notice {font-size:12px; padding:10px 12px}
+  .role-viewer .week-picker .icon:first-child {display:inline-block}
+}
+
+/* Lịch sử tuần ở chế độ xem */
+.violations {margin-bottom:var(--gap)}
+.violations .person:hover span:last-child {text-decoration:underline; text-underline-offset:3px}
+#viewer-note {margin-top:9px; line-height:1.5}
+@media (max-width:740px) {
+  .violations .panel-head {display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
+  .violations .member-filters {width:100%}
+  .violations .search input::placeholder {font-size:13px}
+}

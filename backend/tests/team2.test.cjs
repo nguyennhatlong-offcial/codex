@@ -1,0 +1,27 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const C=require('../public/js/data.js');
+const P=require('../public/js/permissions.js');
+const M=require('../public/js/month.js');
+test('Tổ 2 giữ lịch sử, giới hạn quyền và tính trung bình bốn tuần',()=>{
+  const owner={id:'owner',role:'admin'};
+  const store={revision:1,data:C.sample(),users:[owner]};
+  const member=structuredClone(store.data.weeks[0].teams[1][0]);
+  store.data.weeks[0].teams[0]=[{name:'Tổ khác',memberId:500,records:[]}];
+  const view=P.project(store,owner);
+  assert.deepEqual(view.data.weeks[0].teams.map(t=>t.length),[0,9,0,0]);
+  assert.deepEqual(view.data.weeks[0].teams[1][0],member);
+  assert.equal(store.data.weeks[0].teams[0].length,1);
+  assert.throws(()=>P.change(store,owner,{op:'edit',week:0,team:0,pos:0,name:'X'}),e=>e.status===403);
+  for(let i=0;i<3;i++)P.change(store,owner,{op:'new-week'});
+  P.change(store,owner,{op:'deduct',week:3,team:1,pos:0,points:5,reason:'Kiểm tra',date:store.data.weeks[3].start});
+  const result=M.summary(P.project(store,owner).data,0,true);
+  assert.equal(result.ranking.length,1);
+  assert.equal(result.ranking[0].average,98);
+  assert.equal(result.members.length,9);
+  assert.equal(result.members[0].average,98.5);
+  const guest=P.publicView(store);
+  assert(guest.data.weeks[3].violations.every(r=>r.team===1));
+  P.change(store,owner,{op:'import',data:P.project(store,owner).data});
+  assert.equal(store.data.weeks[0].teams[0][0].name,'Tổ khác');
+});

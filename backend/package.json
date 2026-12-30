@@ -1,0 +1,8 @@
+{
+  "name": "so-thi-dua-to-2-backend",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.cjs --host --api-only", "test": "node --test tests/team2.test.cjs" },
+  "dependencies": { "pg": "^8.16.3" }
+}

@@ -1,0 +1,141 @@
+/* Điểm tuần */
+.short {display:none}
+nav a[href="#tong-ket-thang"] {white-space:nowrap}
+.kpis {grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi {gap:13px; padding:22px clamp(12px,1.45vw,24px)}
+.kpi .kpi-icon {width:44px; height:44px; border-radius:12px}
+.kpi.weekly .kpi-icon {color:var(--teal-ink); background:var(--wash)}
+.kpi.weekly strong {color:var(--teal-ink)}
+.kpi small, .scorer-score small, .week-total small {color:var(--muted); font-weight:400}
+.kpi.red small {color:inherit}
+.week-total {display:flex; align-items:center; flex-direction:column; gap:5px}
+.week-total strong, .scorer-score {color:var(--ink); font-size:15px; font-weight:600; white-space:nowrap}
+.week-total small, .scorer-score small {font-size:12px; padding-left:2px}
+.week-total .badge {padding:2px 7px; font-size:12px}
+.roster tbody td {padding-block:10px}
+.scorer-score {margin-left:auto}
+#score-list .scorer-score small {display:inline; margin:0; font-size:12px}
+#score-list .badge {margin-left:0}
+.points {font-size:24px}
+.points span {font-size:15px}
+
+/* Tổng kết theo từng nhóm 4 tuần */
+.month-heading p {font-size:13px; color:var(--muted); margin-top:6px}
+.month-progress {display:grid; gap:8px; color:var(--teal-ink); font-weight:600; font-size:13px; text-align:right}
+.month-progress div {display:flex; gap:5px}
+.month-progress i {width:29px; height:6px; background:var(--edge); border-radius:12px}
+.month-progress .filled {background:var(--teal-ink)}
+.monthly-table {overflow:hidden}
+.monthly-table .panel-head {padding:20px var(--inset)}
+.month-status {background:var(--amber-bg); color:var(--amber); display:flex; gap:6px; align-items:center; font-size:13px; font-weight:500; padding:6px 11px; border-radius:20px}
+.month-status.complete {background:var(--green-bg); color:var(--green)}
+.monthly-table table {table-layout:fixed; font-variant-numeric:tabular-nums}
+.monthly-table :is(th,td) {text-align:center; padding:14px 5px; font-size:14px}
+.monthly-table th:first-child {text-align:left; padding-left:var(--inset); width:26%}
+.monthly-table thead th {font-size:13px}
+.monthly-table tbody th {color:var(--ink); background:transparent; white-space:normal}
+.monthly-table tbody td {font-weight:500}
+.monthly-table .missing {color:var(--muted); font-weight:400}
+.monthly-table td.perfect {color:var(--green)}
+.monthly-table .average {width:16%; background:color-mix(in srgb,var(--wash) 55%, var(--paper)); color:var(--teal-ink)}
+.average b {font-size:17px}
+.monthly-table small {display:block; font-weight:400; color:var(--muted); font-size:12px; margin-top:3px; letter-spacing:0}
+.month-teams td {font-size:16px}
+.month-teams .average b {font-size:20px}
+.team-position {display:flex; align-items:center; gap:14px; font-weight:600; font-size:17px}
+.team-position img {width:50px; height:50px; flex-shrink:0}
+.month-note {color:var(--muted); font-size:13px; margin:15px 2px var(--gap); display:flex; gap:8px; align-items:start}
+.month-note .icon {margin-top:1px; transform:rotate(180deg)}
+.month-people .person {text-align:left; font-size:14px; cursor:default}
+.month-people .person:hover {color:var(--ink)}
+.month-people .person small {color:var(--muted)}
+.member-filters {display:flex; gap:12px}
+.member-filters .search {width:240px}
+.member-filters select {border:1px solid var(--edge); border-radius:10px; padding:0 12px; font-size:13px; color:var(--ink); background:var(--paper); cursor:pointer}
+@media (max-width:1300px) {
+  nav a[href="#tong-ket-thang"] {gap:9px; font-size:14px; padding-inline:12px}
+  .kpi {font-size:13px; gap:9px}
+  .kpi .kpi-icon {width:37px; height:37px}
+  .kpi .icon {width:20px}
+  .kpi strong {font-size:23px}
+}
+@media (max-width:1160px) {
+  .kpi {padding:15px 13px; flex-direction:column; align-items:start; justify-content:space-between; gap:8px}
+  .kpi .kpi-icon {width:32px; height:32px; border-radius:10px}
+  .kpi .icon {width:18px}
+  nav a[href="#tong-ket-thang"] {font-size:13px; padding-inline:10px}
+}
+@media (max-width:960px) {
+  .short {display:inline}
+  .long {display:none}
+  nav {grid-template-columns:1.4fr 1fr 1.42fr repeat(4,1fr)}
+  .role-viewer nav {grid-template-columns:1.4fr 1.1fr repeat(4,1fr)}
+  nav a[href="#tong-ket-thang"] {font-size:inherit; gap:3px; padding:5px 0}
+  nav {font-size:11px}
+  .monthly-table th:first-child {width:31%}
+}
+@media (max-width:740px) {
+  .kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi {padding:12px; flex-direction:row; align-items:center; justify-content:flex-start; font-size:12px}
+  .kpi strong {font-size:20px}
+  .week-total {flex-direction:row; gap:6px}
+  .week-total strong, .scorer-score {font-size:14px}
+  .week-total small, .scorer-score small {font-size:11px}
+  .points {font-size:20px}
+  .points span {font-size:13px}
+  .month-heading p {font-size:11px; margin-top:4px}
+  .month-progress {font-size:11px; gap:5px; white-space:nowrap}
+  .month-progress div {gap:3px}
+  .month-progress i {width:15px; height:5px}
+  .monthly-table .panel-head {padding:16px var(--inset); gap:7px}
+  .month-status {font-size:11px; padding:5px 8px; gap:4px}
+  .month-status .icon {width:14px}
+  .month-teams .team-position {font-size:14px; gap:5px}
+  .team-position img {width:32px; height:32px}
+  .monthly-table :is(th,td) {font-size:12px; padding:13px 2px}
+  .monthly-table th:first-child {width:30%; padding-left:10px}
+  .monthly-table .average {width:18%}
+  .monthly-table thead th {font-size:12px}
+  .monthly-table .average b {font-size:14px}
+  .monthly-table small {font-size:10px}
+  .month-note {font-size:12px}
+  .month-people .panel-head {display:grid; gap:13px}
+  .member-filters {gap:8px}
+  .member-filters .search {width:auto; min-width:0; flex:1; padding:0 8px; gap:6px}
+  .member-filters input {min-width:0}
+  .member-filters select {padding:0 6px}
+  .month-people .person {font-size:12px}
+  .month-people .avatar {display:none}
+  #score-list li {gap:7px}
+}
+@media (max-width:529px) {
+  nav, nav a {font-size:10px}
+  nav {padding-inline:4px}
+  .week-total small, #score-list .scorer-score small {display:none}
+  .month-people .panel-head {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:399px) {
+  nav, nav a {font-size:9px}
+  .kpi {padding:10px 8px; gap:5px}
+  .kpi div {font-size:11px}
+  .monthly-table .average b {font-size:13px}
+  .month-heading p {font-size:10.5px}
+  .team-position img {width:27px; height:27px}
+  .month-teams .team-position {font-size:13px; gap:3px}
+  .monthly-table :is(th,td), .month-people .person {font-size:11px}
+  .monthly-table small {font-size:9px}
+  .points {font-size:18px}
+  .points span {font-size:12px}
+}
+@media (max-width:350px) {
+  .month-heading p {font-size:10px}
+  .month-progress i {width:12px}
+  .month-status .icon,.scorer-score small {display:none}
+  .month-people th:first-child {width:29%}
+  .month-status {font-size:10px}
+  .team-position img {width:23px; height:23px}
+  .month-people .search input::placeholder {font-size:12px}
+  .kpi strong {font-size:18px}
+  .role-viewer nav a {font-size:10px}
+  .monthly-table .average b {font-size:12px}
+}

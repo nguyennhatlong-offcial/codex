@@ -1,0 +1,87 @@
+table {width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px}
+th, td {padding: 12px var(--inset); vertical-align: middle; border-top: 1px solid var(--line)}
+th {color: var(--muted); font-weight: 500; white-space: nowrap; background: var(--soft); font-size: 13px}
+tbody tr:hover {background: var(--soft)}
+.person, .member-info {display: flex; gap: 10px; align-items: center; color: var(--ink); font-weight: 500; text-align: left; max-width: 100%; overflow-wrap: anywhere}
+.person:hover {color: var(--teal-ink)}
+.avatar {
+  display: inline-grid; flex-shrink: 0; place-items: center; width: 33px; height: 33px;
+  font-size: 12px; font-weight: 600; border-radius: 50%;
+}
+.tone-0 {background: #ffeddc; color: #bd5907}
+.tone-1 {background: #e4efff; color: #396db8}
+.tone-2 {background: #eee5ff; color: #7b50bb}
+.tone-3 {background: #d9f5ee; color: #16846c}
+.tone-4 {background: #ffe6f2; color: #b44881}
+.tone-5 {background: #e3f4fa; color: #206d93}
+.badge {display: inline-block; border-radius: 7px; font-size: 13px; font-weight: 600; padding: 4px 10px; min-width: 44px; text-align: center; white-space: nowrap}
+.bad, .red .kpi-icon {background: var(--red-bg); color: var(--red)}
+.moderate, .orange .kpi-icon {background: var(--amber-bg); color: var(--amber)}
+.good, .green .kpi-icon {background: var(--green-bg); color: var(--green)}
+.kpis {grid-template-columns: repeat(3, minmax(0,1fr))}
+.kpi {padding: 24px var(--inset); display: flex; align-items: center; gap: 17px}
+.kpi-icon {display: grid; place-items: center; flex-shrink: 0; border-radius: 15px; width: 52px; height: 52px}
+.kpi div {color: var(--muted); font-weight: 500}
+.kpi strong {display: block; margin-top: 4px; color: var(--ink); font-size: 26px; line-height: 1.4; overflow-wrap: anywhere}
+.kpi small {font-size: 15px; font-weight: 500}
+.kpi.red strong {color: var(--red)}
+.table-wrap {overflow: auto}
+.roster th, .roster td {text-align: center; font-size: 13px; padding-inline: 10px}
+.roster th {white-space: normal}
+.roster td {padding-block: 16px}
+.roster :is(th, td):first-child {padding-left: var(--inset)}
+.roster :is(th, td):last-child {padding-right: var(--inset)}
+.roster :is(th, td):is(:nth-child(2),:nth-child(5)) {text-align: left}
+.roster :is(th, td):nth-child(2) {width: 22%}
+.roster :is(th, td):nth-child(5) {width: 21%; overflow-wrap: anywhere}
+.roster th:nth-child(4), .roster td:nth-child(6) {white-space: nowrap}
+.actions {display: flex; gap: 6px; align-items: center; justify-content: center}
+.actions .btn {gap: 4px; padding: 0 10px; min-height: 35px; font-size: 13px; border-radius: 8px}
+.actions .deduct {background: var(--wash); color: var(--teal-ink); border-color: transparent}
+.actions .deduct:hover {background: var(--teal); color: white}
+.actions .icon-btn {width: 28px}
+@media (max-width: 1250px) {
+  .roster td, .roster th {padding-inline: 6px}
+  .roster :is(th,td):nth-child(5) {width: 18%}
+  .roster .avatar {display: none}
+  .kpi {gap: 12px}
+}
+@media (max-width: 1099px) {
+  .kpi {padding-block: 18px; font-size: 13px}
+  .kpi-icon {width: 42px; height: 42px; border-radius: 12px}
+  .kpi strong {font-size: 23px}
+  .roster td, .roster th, .recent table {font-size: 12.5px}
+  .actions .btn {padding-inline: 7px; font-size: 12px}
+  .roster :is(th,td):nth-child(2) {width: 18%}
+}
+@media (max-width: 740px) {
+  .kpis {gap: 8px}
+  .kpi {display: flex; flex-direction: column; align-items: start; padding: 12px 10px; gap: 8px; font-size: 12px; border-radius: 13px}
+  .kpi div {flex: 1; display: flex; flex-direction: column; justify-content: space-between}
+  .kpi strong {font-size: 21px}
+  .kpi small {font-size: 12px}
+  .kpi-icon {width: 32px; height: 32px; border-radius: 10px}
+  .kpi-icon .icon {width: 19px}
+  .roster .panel-head {padding-block: 14px}
+  .roster .panel-head .btn {font-size: 12px; padding-inline: 8px; gap: 3px; min-height: 38px}
+  .roster .panel-head h2 {font-size: 15px}
+  .roster .panel-head h2 .icon {display: none}
+  .roster table, .roster tbody {display: block}
+  .roster thead {display: none}
+  .roster tr {display: grid; grid-template-columns: auto 1fr auto; align-items: center; border-top: 1px solid var(--line); gap: 8px; padding: 17px var(--inset)}
+  .roster tbody tr td:nth-child(n) {padding: 0; border: 0; width: auto; font-size: 13px}
+  .roster td:first-child:after {content: "."}
+  .roster td:nth-child(3) {text-align: right}
+  .roster td:nth-child(n+4) {grid-column: 1/-1; display: flex; justify-content: space-between; gap: 10px; color: var(--body)}
+  .roster tbody td[data-label]:nth-child(n) {text-align: right}
+  .roster td[data-label]:before {content: attr(data-label); flex-shrink: 0; color: var(--muted); font-size: 12px}
+  .roster td:last-child .actions {width: 100%; margin-top: 5px; gap: 9px}
+  .actions .btn {flex: 1; min-height: 39px; font-size: 13px}
+  .actions .icon-btn {width: 40px}
+  .roster .person {font-size: 14px; font-weight: 600}
+}
+@media (max-width: 370px) {
+  .kpi {font-size: 11px; padding: 9px 7px}
+  .kpi strong {font-size: 18px}
+  .roster .panel-head h2 {font-size: 13px}
+}

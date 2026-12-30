@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+ <defs>
+  <linearGradient id="fold" x1=".1" y1=".1" x2=".87" y2=".8">
+   <stop stop-color="#d7c5ff"/><stop offset=".34" stop-color="#b494ff"/><stop offset=".8" stop-color="#8d60ef"/><stop offset="1" stop-color="#7541d4"/>
+  </linearGradient>
+  <linearGradient id="tail" x2=".35" y2="1">
+   <stop stop-color="#6d34c3"/><stop offset=".45" stop-color="#8550e6"/><stop offset="1" stop-color="#bb9bfe"/>
+  </linearGradient>
+  <linearGradient id="rim" x1=".18" y1=".18" x2=".72" y2=".92">
+   <stop stop-color="white"/><stop offset=".45" stop-color="#e8dcff"/><stop offset=".9" stop-color="#c8aeff"/><stop offset="1" stop-color="#e7daff"/>
+  </linearGradient>
+  <radialGradient id="shadow">
+   <stop stop-color="#8c51eb" stop-opacity=".31"/><stop offset="1" stop-color="#a17dea" stop-opacity="0"/>
+  </radialGradient>
+  <path id="glow" d="M0-12 Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12"/>
+  <path id="four" d="M83 50H95V77H100V86H95V94H85V86H61V78ZM85 62 73 77H85Z" fill-rule="evenodd"/>
+ </defs>
+ <ellipse cx="70" cy="149" rx="57" ry="10" fill="url(#shadow)"/>
+ <g fill="#b297ff">
+  <use href="#glow" transform="translate(33 23) scale(.8)"/><use href="#glow" transform="translate(136 103) scale(.85)"/>
+  <circle cx="118" cy="17" r="3"/><circle cx="23" cy="119" r="3"/><circle cx="143" cy="68" r="2.6"/>
+  <path d="m19 93 1-10 5-1-1 10zm107 35 5-7 4 3-4 7z"/>
+ </g>
+ <g transform="rotate(10 80 80)">
+  <path d="M54 91 37 143 58 136 71 151 84 100M106 91 123 143 102 136 89 151 76 100" fill="url(#tail)" stroke="url(#tail)" stroke-linejoin="round" stroke-width="3"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(0 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(25.714285714285715 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(51.42857142857143 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(77.14285714285714 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(102.85714285714286 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(128.57142857142858 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(154.28571428571428 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(180 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(205.71428571428572 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(231.42857142857142 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(257.14285714285717 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(282.85714285714283 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(308.57142857142856 80 72)"/>
+  <ellipse cx="80" cy="35" rx="14" ry="15" fill="url(#fold)" transform="rotate(334.2857142857143 80 72)"/>
+  <circle cx="80" cy="73" r="41" fill="#7e47df"/>
+  <circle cx="80" cy="71" r="40" fill="url(#rim)"/>
+  <circle cx="80" cy="71" r="35" fill="#7742d6"/>
+  <circle cx="80" cy="73" r="34" fill="url(#fold)"/>
+  <use href="#four" transform="translate(1.7 2.6)" fill="#7540c6" stroke="#7540c6" stroke-width="2.7" stroke-linejoin="round"/>
+  <use href="#four" fill="#fefaff" stroke="#fefaff" stroke-width="2.4" stroke-linejoin="round"/>
+  <use href="#glow" x="109" y="46" fill="white"/>
+ </g>
+</svg>

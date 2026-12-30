@@ -1,0 +1,241 @@
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/be-vietnam-pro-400.woff") format("woff");
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/be-vietnam-pro-500.woff") format("woff");
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/be-vietnam-pro-600.woff") format("woff");
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/be-vietnam-pro-700.woff") format("woff");
+}
+:root {
+  color-scheme: light;
+  --canvas: #f5f8f8;
+  --paper: #fff;
+  --ink: #15252c;
+  --body: #37454d;
+  --muted: #69787f;
+  --line: #e3e9e9;
+  --edge: #dbe3e3;
+  --soft: #f6f9f9;
+  --teal: #07846f;
+  --teal-ink: #087865;
+  --wash: #e5f7f1;
+  --red: #d84b50;
+  --red-bg: #ffedef;
+  --amber: #bb6406;
+  --amber-bg: #fff3df;
+  --green: #138460;
+  --green-bg: #e4f8ef;
+  --shadow: 0 2px 4px rgb(26 63 60 / 3%);
+  --nav: clamp(219px, 17.3vw, 256px);
+  --pad: clamp(26px, 2.65vw, 52px);
+  --gap: clamp(18px, 1.5vw, 25px);
+  --radius: 17px;
+  --inset: clamp(20px, 1.75vw, 32px);
+  --top: 80px;
+  --bottom: 0px;
+  --max: 1510px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0f1c21;
+  --paper: #19292f;
+  --ink: #f0f8fa;
+  --body: #dae6eb;
+  --muted: #acbfc5;
+  --line: #2a3d43;
+  --edge: #3c5159;
+  --soft: #1f333b;
+  --teal: #087d69;
+  --teal-ink: #70e0c6;
+  --wash: #123e3c;
+  --red: #ff9298;
+  --red-bg: #4a2935;
+  --amber: #ffbf76;
+  --amber-bg: #473827;
+  --green: #6cdfb6;
+  --green-bg: #153f36;
+  --shadow: none;
+}
+* {box-sizing: border-box}
+html {min-height: 100%; background: var(--canvas); -webkit-text-size-adjust: 100%}
+body {
+  margin: 0; font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-size: 14px; line-height: 1.5; color: var(--body); -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea {font: inherit; color: inherit}
+button, a, label, select {touch-action: manipulation; -webkit-tap-highlight-color: transparent}
+button, a {transition: color .15s, background-color .15s, transform .15s, box-shadow .15s}
+button {cursor: pointer; padding: 0; border: none; background: none; line-height: 1.4}
+button:disabled {cursor: default; opacity: .55}
+button:active:not(:disabled) {transform: scale(.98)}
+a {color: inherit; text-decoration: none}
+h1, h2, p, ul {margin: 0}
+ul {padding: 0; list-style: none}
+[hidden], .mobile {display: none !important}
+.icon {flex-shrink: 0; display: inline-block; vertical-align: middle}
+:focus-visible, .week-picker:focus-within, .metric:focus-within {outline: 3px solid #3bacbc; outline-offset: 2px}
+.muted {color: var(--muted)}
+.btn, .icon-btn {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  font-weight: 500; color: var(--ink); min-height: 42px; white-space: nowrap;
+  padding: 0 16px; border-radius: 10px; background: var(--paper); border: 1px solid var(--edge);
+}
+.btn:hover, .icon-btn:hover {background: var(--soft); color: var(--teal-ink)}
+.icon-btn {padding: 0; width: 36px; min-height: 36px; background: transparent; color: var(--muted); border: none}
+.btn.primary, .btn.danger {background: var(--teal); border-color: transparent; color: white}
+.btn.primary:hover {background: #006b59}
+.btn.danger {background: #d74348}
+.btn.danger:hover {background: #bd343a}
+.btn.text {color: var(--teal-ink); background: transparent; border: none; font-weight: 600}
+.btn.text:hover {color: var(--teal-ink); background: var(--wash)}
+/* Điều hướng */
+#sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 4; width: var(--nav);
+  display: flex; flex-direction: column; overflow: auto; color: #ecfff8;
+  background: linear-gradient(165deg, #103f38 0%, #0c3934 58%, #0c3832);
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; min-height: var(--top); color: white;
+  padding-left: 11%; font-size: 22px; font-weight: 700; letter-spacing: -.9px;
+}
+.brand img {width: 37px}
+nav {display: flex; flex-direction: column; gap: 6px; padding: 26px 7.6% 0}
+nav a, .theme {
+  font-weight: 500; display: flex; align-items: center; gap: 14px;
+  padding: 0 17px; min-height: 49px; border-radius: 11px; font-size: 15px;
+  color: #e0efea;
+}
+nav a .icon {color: #b1cec7}
+nav a:hover, .theme:hover {background: #ffffff0d}
+nav [aria-current], nav [aria-current]:hover {
+  background: #c1f59a; color: #113f32; font-weight: 600;
+}
+nav [aria-current] .icon {color: inherit; stroke-width: 2}
+.nav-label {
+  margin: 22px 0 5px; padding-left: 17px; color: #89afa7;
+  text-transform: uppercase; letter-spacing: 1.45px; font-size: 11px; font-weight: 600;
+}
+.nav-count {
+  margin-left: auto; display: grid; place-items: center; min-width: 25px; height: 23px;
+  font-size: 12px; background: #ffffff13; color: #cedfdc; border-radius: 7px;
+}
+[aria-current] .nav-count {color: inherit; background: #1645381a}
+.scenery {margin-top: auto; height: min(32vh, 270px); background: url("../assets/school.svg") bottom center / contain no-repeat}
+.theme {
+  margin: 22px 8% 20px; padding: 21px 8px 5px; border-radius: 0;
+  font-size: 14px; font-weight: 400; border-top: 1px solid #b6efe12b;
+}
+.theme > span {
+  margin-left: auto; width: 36px; height: 21px; background: #47716a; padding: 3px;
+  display: flex; border-radius: 22px; transition: background .2s;
+}
+.theme > span:after {content: ""; width: 15px; height: 15px; border-radius: 50%; background: white; transition: transform .2s}
+.theme[aria-checked=true] > span {background: #86d49c}
+.theme[aria-checked=true] > span:after {transform: translateX(15px)}
+/* Thanh công cụ */
+#workspace {margin-left: var(--nav)}
+#toolbar, .tools, .week-tools, .week-picker, .metric {
+  display: flex; align-items: center; gap: 12px;
+}
+#toolbar {
+  position: sticky; top: 0; z-index: 3; height: var(--top);
+  padding: 0 max(var(--pad), (100% - var(--max)) / 2 + var(--pad)); justify-content: space-between;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.week-picker, .metric {
+  position: relative; color: var(--ink); font-weight: 600; height: 42px;
+  padding: 0 14px; border: 1px solid var(--edge); border-radius: 10px;
+  white-space: nowrap;
+}
+.week-picker .icon:first-child {color: var(--teal-ink)}
+.week-picker .range {font-size: 13px; font-weight: 400; color: var(--muted); border-left: 1px solid var(--edge); padding-left: 12px}
+.week-picker select, .metric select {position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer}
+#warning {padding: 12px var(--pad); background: var(--amber-bg); color: var(--amber)}
+main {max-width: var(--max); margin: 0 auto; padding: 30px var(--pad) calc(36px + var(--bottom))}
+.heading, .panel-head {display: flex; justify-content: space-between; align-items: center; gap: 12px}
+.heading {margin-bottom: 21px}
+.meta, .meta span {display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px}
+.save-status {margin-left: 9px; padding-left: 16px; border-left: 1px solid var(--edge)}
+.save-status .icon {color: var(--teal-ink)}
+h1, h2 {color: var(--ink)}
+h1 {font-size: clamp(26px, 2vw, 32px); line-height: 1.4; letter-spacing: -.85px}
+h2 {display: flex; align-items: center; gap: 10px; font-size: 18px; line-height: 1.4; letter-spacing: -.45px}
+h2 .icon {color: var(--teal-ink)}
+.panel {min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow)}
+.panel-head {min-height: 35px}
+.btn.more {min-height: 34px; padding: 0 6px; margin-right: -6px; font-size: 13px; font-weight: 500}
+.empty {color: var(--muted); display: grid; place-content: center; padding: 35px 12px; flex: 1; text-align: center}
+@media (max-width: 1160px) {
+  :root {--nav: 195px; --pad: 22px; --top: 74px; --inset: 18px; --gap: 16px}
+  .brand {font-size: 20px; gap: 8px; padding-left: 9%}
+  .week-picker .range {display: none}
+  .week-tools {gap: 6px}
+  #toolbar .btn {padding: 0 12px}
+  .theme {gap: 8px}
+  h2 {font-size: 17px; gap: 8px}
+}
+@media (max-width: 960px) {
+  :root {--bottom: calc(68px + env(safe-area-inset-bottom)); --top: 70px}
+  #sidebar {
+    width: auto; height: var(--bottom); inset: auto 0 0 0;
+    border-top: 1px solid var(--line); overflow: visible;
+  }
+  .theme, .brand, .scenery, .nav-count, .nav-label {display: none}
+  nav {display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 7px 8px 0}
+  nav a {flex-direction: column; justify-content: center; padding: 5px 0; gap: 3px; font-size: 11px; min-height: 53px}
+  #workspace {margin: 0}
+  main {padding-top: 22px}
+  .mobile {display: inline-flex !important}
+  #toolbar .btn.mobile {border: none; padding: 0 8px}
+  .btn.primary span:has(+ .mobile) {display: none}
+  #toolbar .tools {gap: 9px}
+}
+@media (max-width: 740px) {
+  :root {--pad: 16px; --gap: 14px; --inset: 17px; --top: 64px; --radius: 15px}
+  .heading {margin-bottom: 16px}
+  .meta span {font-size: 12px; gap: 5px}
+  .meta .save-status {display: none}
+  h1 {font-size: 22px}
+  h2 {font-size: 16px}
+  h2 .icon {width: 20px}
+  .tools > .btn:not(.primary) span, .week-tools .text span {display: none}
+  #toolbar, .week-tools {gap: 6px}
+  #toolbar .tools {gap: 5px}
+  .week-picker, #toolbar .btn {padding: 0 10px; min-height: 39px; height: 39px; gap: 7px; font-size: 13px}
+  #toolbar .btn:not(.primary) {padding: 0; border: 0; width: 37px}
+  #toolbar .week-tools .text {background: var(--wash)}
+  #toolbar .btn.primary .icon {width: 16px}
+  .week-picker .icon:first-child {width: 16px}
+  .btn.more {font-size: 12px; gap: 4px}
+}
+@media (max-width: 390px) {
+  :root {--pad: 12px; --inset: 14px}
+  .week-picker .icon:first-child {display: none}
+  #toolbar .tools, .week-tools {gap: 2px}
+  #toolbar .btn.primary {padding: 0 8px}
+  .meta span {font-size: 11px}
+  .meta .icon {width: 16px}
+}
+@media (max-width: 349px) {
+  #toolbar .btn:not(.primary) {width: 34px}
+  #toolbar .btn.primary .icon {display: none}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {transition: none !important; animation: none !important}
+}

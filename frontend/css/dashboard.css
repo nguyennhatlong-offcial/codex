@@ -1,0 +1,168 @@
+.ranking, .analytics, .kpis {display: grid; gap: var(--gap); margin-bottom: var(--gap)}
+.ranking {grid-template-columns: repeat(4, minmax(0, 1fr))}
+.award {
+  background: linear-gradient(115deg, var(--tint), var(--fill)); border: 1px solid var(--stroke);
+  border-radius: var(--radius); box-shadow: var(--shadow); color: #18242d;
+  position: relative; display: flex; align-items: flex-start; flex-direction: column;
+  padding: 19px var(--inset); isolation: isolate; overflow: hidden;
+}
+.award:hover {transform: translateY(-2px); box-shadow: 0 5px 14px #1f394b0e}
+.gold {--tint:#fff9e4; --fill:#fff2c7; --stroke:#fae29b; --rank:#ffe596; --label:#885300}
+.silver {--tint:#f3f8ff; --fill:#e3edfe; --stroke:#cfdff5; --rank:#d4e5ff; --label:#365a94}
+.bronze {--tint:#fff5eb; --fill:#ffe5d0; --stroke:#f8d5b8; --rank:#ffdbb6; --label:#9e4915}
+.ribbon {--tint:#f8f4ff; --fill:#eee5ff; --stroke:#e1d5fd; --rank:#e5d8ff; --label:#7141b6}
+.rank {
+  display: inline-flex; justify-content: center;
+  background: var(--rank); color: var(--label); font-weight: 600;
+  line-height: 26px; padding: 0 12px; border-radius: 20px; font-size: 12.5px;
+}
+.award strong {margin-top: 17px; font-size: clamp(21px,1.7vw,27px); line-height: 1.45; letter-spacing: -.6px}
+.points {margin-top: 4px; font-weight: 700; font-size: 21px; letter-spacing: -.5px}
+.points span {font-size: 14px; letter-spacing: -.25px; font-weight: 500; color: #46525c}
+.points.large-score {font-size: 16px}
+.points.large-score span {display: block; font-size: 12px}
+.medal {width: 49%; max-height: 92%; position: absolute; top: 50%; right: 2%; transform: translateY(-50%); z-index: -1}
+.gold .medal {width: 53%; right: 1.5%}
+[data-theme="dark"] .award {
+  background: linear-gradient(115deg, var(--paper), color-mix(in srgb, var(--rank) 16%, var(--paper)));
+  color: var(--ink); border-color: color-mix(in srgb, var(--stroke) 24%, var(--paper));
+}
+[data-theme="dark"] .points span {color: var(--body)}
+/* Biểu đồ */
+.analytics {grid-template-columns: 1.15fr 1fr}
+.analytics .panel {padding: 20px var(--inset) 23px; display: flex; flex-direction: column}
+.metric {font-weight: 500; font-size: 13px; padding: 0 11px; height: 35px; border-radius: 9px}
+.team-0 {--color: #21b999; --dark: #10a78c}
+.team-1 {--color: #6caefa; --dark: #5696ed}
+.team-2 {--color: #ffad67; --dark: #ff9556}
+.team-3 {--color: #b194fa; --dark: #9a79ef}
+.chart {
+  position: relative; margin: 46px 0 32px max(30px, 13px + 8px * var(--digits));
+  min-height: 165px; flex-grow: 1; font-size: 13px;
+}
+.axis, .bars {position: absolute; inset: 0; display: flex}
+.axis {flex-direction: column; justify-content: space-between}
+.axis > div {position: relative; width: 100%; border-top: 1px dashed var(--line)}
+.axis > div:last-child {border-top-style: solid}
+.axis span {
+  position: absolute; right: calc(100% + 13px); top: 0; transform: translateY(-50%);
+  color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.bars {justify-content: space-around; align-items: end; padding: 0 2%}
+.column {height: 100%; width: 24%; display: flex; justify-content: center; align-items: end; position: relative}
+.bar {
+  position: relative; width: min(52%,64px);
+  background: linear-gradient(to bottom, var(--color), var(--dark));
+  border-radius: 8px 8px 0 0; transition: filter .18s;
+}
+.column:hover .bar {filter: saturate(1.4) brightness(.96)}
+.bar b, .x-label {position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 600}
+.bar b {bottom: calc(100% + 5px); color: var(--ink); font-size: 14px}
+.x-label {top: calc(100% + 12px); font-weight: 500}
+.column:hover .x-label {color: var(--teal-ink)}
+/* Các lý do vi phạm */
+.reason-2 {--color:#fa9e46; --accent:#ec8a28}
+.reason-0 {--color:#649ff2; --accent:#4788e3}
+.reason-3 {--color:#a98af5; --accent:#9065f1}
+.reason-1 {--color:#28bea0; --accent:#19a789}
+.reason-4 {--color:#f38198; --accent:#e86380}
+.reason-5 {--color:#7b9ebc; --accent:#627d99}
+.frequencies {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 13px;
+  flex: 1; margin-top: 20px; font-size: 13.5px;
+}
+.frequencies.short {justify-content: start; gap: 16px}
+.frequencies li {
+  --fallback: #76939f;
+  display: grid; grid-template-columns: 35px 1.7fr 1fr minmax(55px, auto);
+  align-items: center; gap: 11px;
+}
+.reason-icon {
+  display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px;
+  background: color-mix(in srgb, var(--color, var(--fallback)) 15%, var(--paper));
+  color: var(--accent, var(--fallback));
+}
+[data-theme="dark"] .reason-icon {color: var(--color, #bacbd1)}
+.reason-text {color: var(--body); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 500}
+.track {height: 8px; background: var(--soft); border-radius: 6px; overflow: hidden}
+.track span {display: block; height: 100%; background: var(--color, var(--fallback)); border-radius: inherit}
+.count {justify-self: end; color: var(--muted); white-space: nowrap; font-size: 13px}
+.count b {font-size: 14px; color: var(--ink); font-weight: 600}
+/* Hoạt động gần đây */
+.recent, .roster {overflow: hidden}
+.recent .panel-head, .roster .panel-head {padding: 17px var(--inset)}
+.recent table {table-layout: fixed}
+.recent th:first-child {width: 27%}
+.recent th:nth-child(2) {width: 13%}
+.recent th:nth-child(4) {width: 14%}
+.recent th:last-child {width: 19%}
+.recent td:nth-child(3) {overflow-wrap: anywhere}
+.team-label {display: inline-flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap}
+.team-label:before {content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dark)}
+.team-label:hover {color: var(--teal-ink)}
+@media (min-width: 1550px) {
+  .award {padding-block: 22px}
+  .analytics .panel {min-height: 355px}
+  .frequencies {font-size: 14px}
+}
+@media (max-width: 1285px) {
+  .analytics {grid-template-columns: 1.04fr 1fr}
+  .frequencies li {grid-template-columns: 34px minmax(161px, 1.9fr) 1fr minmax(48px, auto)}
+  .award {padding-inline: 18px}
+}
+@media (max-width: 1099px) {
+  .award {padding: 16px}
+  .points {font-size: 19px}
+  .points span {font-size: 13px}
+  .frequencies li {gap: 8px; grid-template-columns: 32px minmax(153px, 2fr) 1fr minmax(47px, auto)}
+  .frequencies {font-size: 12.5px}
+  .reason-icon {width: 32px; height: 32px}
+  .count, .metric {font-size: 12px}
+  .metric {gap: 6px; padding: 0 7px}
+  .chart {min-height: 154px}
+  .recent th:last-child {width: 21%}
+  .recent th:nth-child(4) {width: 16%}
+}
+@media (max-width: 790px) {
+  .award {padding-inline: 13px}
+  .points span {font-size: 12px}
+  .frequencies li {grid-template-columns: 32px 1fr 47px}
+  .track {display: none}
+}
+@media (max-width: 740px) {
+  .ranking {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px}
+  .award {padding: 14px 16px}
+  .award strong {font-size: 20px; margin-top: 10px}
+  .points {margin-top: 0; font-size: 17px}
+  .rank {line-height: 23px; font-size: 11px; padding: 0 10px}
+  .analytics {grid-template-columns: minmax(0, 1fr)}
+  .analytics .panel {padding-block: 15px 20px}
+  .frequencies {font-size: 13px; margin-top: 13px}
+  .frequencies li {grid-template-columns: 32px minmax(156px, 1.9fr) 1fr 48px}
+  .track {display: block; height: 7px}
+  .chart {min-height: 138px; margin-top: 36px}
+  .recent .panel-head {padding-block: 13px}
+  .recent table, .recent tbody {display: block}
+  .recent thead {display: none}
+  .recent tbody tr {display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto auto; gap: 4px 9px; padding: 12px var(--inset); border-top: 1px solid var(--line)}
+  .recent tbody tr td {padding: 0; border: 0; font-size: 12px; align-self: center}
+  .recent .person {font-size: 13px}
+  .recent td:nth-child(3) {grid-column: 1 / 3; padding-left: 42px}
+  .recent td:nth-child(4) {grid-column: 3; grid-row: 1; text-align: right}
+  .recent td:last-child {justify-self: end}
+}
+@media (max-width: 440px) {
+  .ranking {gap: 10px}
+  .award {padding-inline: 12px}
+  .medal {right: 1%; width: 48%}
+  .gold .medal {right: 0; width: 51%}
+  .frequencies li {gap: 7px; grid-template-columns: 31px minmax(150px, 2.5fr) 1fr 43px}
+  .recent tbody tr td:nth-child(3) {padding-left: 42px}
+}
+@media (max-width: 360px) {
+  .frequencies li {grid-template-columns: 31px 1fr 45px}
+  .track {display: none}
+  .award {padding-inline: 10px}
+  .points {font-size: 16px}
+  .points span {font-size: 11px}
+}

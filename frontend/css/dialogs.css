@@ -1,0 +1,95 @@
+body:has(dialog[open]) {overflow: hidden}
+dialog {
+  border: 1px solid var(--line); background: var(--paper); color: var(--body);
+  width: min(500px, calc(100% - 28px)); max-width: none; padding: 0;
+  border-radius: 20px; overflow: hidden; box-shadow: 0 18px 85px #071e2a33;
+  max-height: calc(100dvh - 30px); --side: 25px;
+}
+dialog[open] {animation: pop .16s ease-out}
+dialog::backdrop {background: rgb(6 25 29 / 44%); backdrop-filter: blur(3px)}
+@keyframes pop {from {opacity: 0; transform: translateY(7px)}}
+#modal-form {display: flex; flex-direction: column; max-height: calc(100dvh - 32px)}
+.dialog-head, .dialog-foot {display: flex; align-items: center; flex-shrink: 0; gap: 12px; padding: 17px var(--side)}
+.dialog-head {justify-content: space-between; padding-block: 16px; border-bottom: 1px solid var(--line)}
+.dialog-head .icon-btn {margin-right: -7px}
+.dialog-head h2 {font-size: 20px}
+.dialog-foot {justify-content: flex-end; border-top: 1px solid var(--line)}
+.dialog-foot .btn {min-width: 97px}
+.dialog-body {padding: 21px var(--side) 24px; overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere}
+.dialog-body p {line-height: 1.7}
+.dialog-body p:not(:last-child) {margin-bottom: 18px}
+.member-info {gap: 12px; padding: 12px 15px; margin-bottom: 20px; background: var(--soft); border-radius: 12px}
+.member-info b, .entries b {font-weight: 600; display: block; color: var(--ink)}
+.member-info .avatar {height: 40px; width: 40px; font-size: 14px}
+.dialog-body small {display: block; font-size: 12.5px; font-weight: 400; margin-top: 3px; color: var(--muted)}
+.dialog-body fieldset {padding: 0; margin: 0 0 20px; border: 0; min-width: 0}
+.dialog-body label, .dialog-body legend {display: block; font-weight: 600; color: var(--ink); margin-bottom: 10px; padding: 0}
+.dialog-body input, .dialog-body textarea {
+  border: 1px solid var(--edge); border-radius: 10px; width: 100%; min-width: 0;
+  height: 43px; padding: 0 13px; color: var(--ink); background: var(--paper);
+}
+.dialog-body input:focus, .dialog-body textarea:focus {outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--wash)}
+.dialog-body input::placeholder {color: var(--muted)}
+.dialog-body textarea {height: auto; padding-block: 10px; resize: vertical}
+.amount {display: grid; grid-template-columns: repeat(4, 1fr) 1.45fr; gap: 8px}
+.amount input {appearance: textfield; text-align: center; padding: 0 4px}
+.amount input::-webkit-inner-spin-button {display: none}
+.chips {display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px}
+.amount button, .chips button {border: 1px solid var(--edge); border-radius: 10px; font-weight: 600; font-size: 16px}
+.chips button {padding: 8px 12px; border-radius: 25px; font-size: 13px; font-weight: 500}
+.amount button:hover, .chips button:hover {border-color: var(--teal)}
+.chips [aria-pressed=true] {background: var(--wash); color: var(--teal-ink); border-color: var(--teal)}
+.amount [aria-pressed=true] {background: var(--teal); color: white; border-color: var(--teal)}
+.choice {
+  width: 100%; display: flex; gap: 14px; text-align: left; align-items: center;
+  border: 1px solid var(--line); padding: 16px; border-radius: 12px;
+  font-size: 15px; font-weight: 500; color: var(--ink);
+}
+.choice + .choice {margin-top: 12px}
+.choice:hover {background: var(--soft)}
+.choice .icon:first-child {color: var(--teal-ink)}
+.choice .icon:last-child {margin-left: auto; color: var(--muted)}
+.choice[data-action="remove"], .choice[data-action="remove"] .icon:first-child, .loss {color: var(--red)}
+#file-error:not(:empty) {color: var(--red); margin-top: 16px}
+.entries li, .history-total {display: flex; align-items: center; gap: 12px}
+.entries li {padding: 14px 0; border-top: 1px solid var(--line)}
+.entries li:first-child {padding-top: 0; border: none}
+.entries li:last-child {padding-bottom: 0}
+.entries strong {margin-left: auto; font-weight: 600; white-space: nowrap}
+.entries .icon-btn {flex-shrink: 0}
+.entries .icon-btn:hover {color: var(--red); background: var(--red-bg)}
+.history-total {justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 16px}
+.history-total + .empty {padding-block: 12px}
+#toast {
+  position: fixed; z-index: 10; left: calc(50% + var(--nav) / 2); bottom: calc(var(--bottom) + 22px);
+  display: flex; align-items: center; gap: 10px; padding: 13px 19px;
+  color: white; background: #123e37; box-shadow: 0 4px 19px #082a2426; font-size: 14px;
+  border-radius: 12px; transform: translate(-50%, 10px); opacity: 0;
+  transition: transform .2s, opacity .2s; pointer-events: none;
+  width: max-content; max-width: min(430px, 90vw); overflow-wrap: anywhere;
+}
+#toast.visible {transform: translate(-50%, 0); opacity: 1}
+#toast .icon {color: #bef697}
+@media (max-width: 960px) {
+  #toast {left: 50%}
+}
+@media (max-width: 740px) {
+  dialog {--side: 18px; border-radius: 16px}
+  .dialog-head, .dialog-foot {padding-block: 11px}
+  .dialog-head h2 {font-size: 18px}
+  .dialog-body {padding-block: 15px 17px}
+  .dialog-body fieldset, .member-info {margin-bottom: 15px}
+  .member-info {padding: 10px 12px}
+  .dialog-body input, .dialog-body textarea {font-size: 16px}
+  .chips {gap: 7px}
+  .chips button {font-size: 12px; padding: 8px 10px}
+  .amount {gap: 6px}
+  .dialog-foot .btn {flex: 1}
+  #toast {font-size: 13px}
+}
+@media (max-height: 700px) {
+  .dialog-head, .dialog-foot {padding-block: 8px}
+  .dialog-body {padding-block: 12px}
+  .dialog-body fieldset, .member-info {margin-bottom: 12px}
+  .dialog-body legend, .dialog-body label {margin-bottom: 6px}
+}
