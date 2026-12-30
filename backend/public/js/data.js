@@ -18,6 +18,8 @@ const Competition = (() => {
     return dayKey(date);
   }
   const displayDate = key => key.split("-").reverse().join("/");
+  const weekEnd = week => week.end || shiftDay(week.start,6);
+  const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && shiftDay(value,0)===value;
   const score = points => points === 0 ? "0" : "-" + points;
   const startScore = 100;
   const weeklyScore = loss => Math.max(0, startScore - loss);
@@ -80,7 +82,8 @@ const Competition = (() => {
   function appendWeek(data) {
     const last = data.weeks.at(-1);
     const teams = last.teams.map(team => team.map(({memberId, name}) => ({memberId, name, records: []})));
-    data.weeks.push({start: shiftDay(last.start, 7), teams});
+    const start = shiftDay(weekEnd(last),1);
+    data.weeks.push({start, end:shiftDay(start,6), teams});
     data.selected = data.weeks.length - 1;
   }
 
@@ -150,7 +153,9 @@ const Competition = (() => {
     check(Number.isInteger(selected) && selected >= 0 && selected < source.weeks.length);
     const weeks = source.weeks.map((week, i) => {
       const start = date(week.start);
-      if (i > 0) check(start === shiftDay(source.weeks[i-1].start, 7));
+      const end = date(weekEnd(week));
+      check(end >= start);
+      if (i > 0) check(start > weekEnd(source.weeks[i-1]));
       check(Array.isArray(week.teams) && week.teams.length === 4);
       const ids = new Set();
       const memberIds = new Set();
@@ -176,14 +181,14 @@ const Competition = (() => {
           return {memberId, name, records};
         });
       });
-      return {start, teams};
+      return {start, end, teams};
     });
     const data = {version: 1, selected, weeks};
     ensureMemberIds(data);
     return data;
   }
 
-  return {reasons, maxPoints, dayKey, shiftDay, displayDate, score, startScore, weeklyScore, formatScore,
+  return {reasons, maxPoints, dayKey, shiftDay, displayDate, weekEnd, validDate, score, startScore, weeklyScore, formatScore,
     ensureMemberIds, sample, appendWeek, summarize, report, readBackup};
 })();
 

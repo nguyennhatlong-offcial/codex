@@ -49,6 +49,16 @@ const Permissions = (() => {
       return;
     }
     const selected = get(store.data.weeks, week);
+    if (op === "edit-week") {
+      const {start,end} = input;
+      check(scorebook.validDate(start) && scorebook.validDate(end),"Ngày không hợp lệ.");
+      check(start<=end,"Ngày kết thúc phải từ ngày bắt đầu trở đi.");
+      const previous=store.data.weeks[week-1], next=store.data.weeks[week+1];
+      check(!previous || start>scorebook.weekEnd(previous),"Ngày bắt đầu phải sau ngày kết thúc tuần trước.");
+      check(!next || end<next.start,"Ngày kết thúc phải trước ngày bắt đầu tuần tiếp theo.");
+      Object.assign(selected,{start,end});
+      return;
+    }
     allow(team === 1);
     const members = get(selected.teams, team);
     if (op === "add") {
@@ -87,7 +97,7 @@ const Permissions = (() => {
   function aggregate(week) {
     const {teams, records, common} = scorebook.summarize(week);
     return {
-      start: week.start, common,
+      start: week.start, end: scorebook.weekEnd(week), common,
       violations: records.map(({name, team, position, date, points, reason}) =>
         ({name, team, position, date, points, reason})),
       teams: teams.map(({index, rank, points, weekly, count, clean, members, common}) => ({

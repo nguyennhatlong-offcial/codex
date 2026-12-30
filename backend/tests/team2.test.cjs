@@ -3,6 +3,23 @@ const assert=require('node:assert/strict');
 const C=require('../public/js/data.js');
 const P=require('../public/js/permissions.js');
 const M=require('../public/js/month.js');
+test('Admin chỉnh ngày, giữ lỗi và sao lưu, Staff không được chỉnh',()=>{
+  const owner={id:'owner',role:'admin'};
+  const store={revision:1,data:C.sample(),users:[owner]};
+  const original=structuredClone(store.data.weeks[0].teams);
+  const start='2027-01-04',end='2027-01-09';
+  P.change(store,owner,{op:'edit-week',week:0,start,end});
+  assert.deepEqual(store.data.weeks[0].teams,original);
+  assert.equal(P.publicView(store).data.weeks[0].end,end);
+  const backup=C.readBackup(JSON.stringify(store.data));
+  assert.equal(backup.weeks[0].end,end);
+  P.change(store,owner,{op:'new-week'});
+  assert.equal(store.data.weeks[1].start,'2027-01-10');
+  assert.throws(()=>P.change(store,owner,{op:'edit-week',week:0,start,end:'2027-01-10'}),/tuần tiếp theo/);
+  assert.throws(()=>P.change(store,owner,{op:'edit-week',week:1,start:'2027-01-08',end:'2027-01-15'}),/tuần trước/);
+  assert.throws(()=>P.change(store,owner,{op:'edit-week',week:1,start:'2027-02-30',end:'2027-03-04'}),/không hợp lệ/);
+  assert.throws(()=>P.change(store,{role:'staff'},{op:'edit-week',week:0,start,end}),e=>e.status===403);
+});
 test('Tổ 2 giữ lịch sử, giới hạn quyền và tính trung bình bốn tuần',()=>{
   const owner={id:'owner',role:'admin'};
   const store={revision:1,data:C.sample(),users:[owner]};
